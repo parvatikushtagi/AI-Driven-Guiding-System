@@ -1,0 +1,5306 @@
+SECOND CODE
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BuildMind AI - Parvati</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #070611;
+    color: #f3f4ff;
+    overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+
+    --background: #070611;
+    --sidebar: #0b0915;
+    --panel: #11101d;
+    --panel2: #171525;
+
+    --border: rgba(255,255,255,0.10);
+
+    --primary: #8b5cf6;
+    --primary-light: #a78bfa;
+
+    --cyan: #22d3ee;
+    --pink: #ec4899;
+    --blue: #3b82f6;
+    --orange: #f59e0b;
+    --green: #22c55e;
+
+    --text: #f4f4ff;
+    --muted: #85839a;
+
+    --shadow:
+        0 20px 50px rgba(0,0,0,0.45);
+}
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(139,92,246,0.16),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(34,211,238,0.10),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(236,72,153,0.08),
+            transparent 25%
+        ),
+
+        #070611;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+
+    width: 225px;
+    min-width: 225px;
+    height: 100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0d0a18,
+            #080711
+        );
+
+    border-right:
+        1px solid var(--border);
+
+    padding: 20px 13px;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+
+    box-shadow:
+        10px 0 40px rgba(0,0,0,0.25);
+}
+
+/* LOGO */
+
+.logo {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 0 8px;
+
+    margin-bottom: 30px;
+}
+
+.logo-symbol {
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 9px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+
+    font-weight: 900;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5cf6,
+            #ec4899
+        );
+
+    box-shadow:
+        0 0 25px rgba(139,92,246,0.55);
+}
+
+.logo-text {
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.logo-text span {
+    color: var(--primary-light);
+}
+
+/* MENU */
+
+.menu-label {
+
+    color: #67647b;
+
+    font-size: 8px;
+
+    letter-spacing: 1.7px;
+
+    margin:
+        0 10px 8px;
+}
+
+.menu-label.system {
+    margin-top: 22px;
+}
+
+.nav-item {
+
+    width: 100%;
+    height: 38px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #9794aa;
+
+    border-radius: 7px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 0 11px;
+
+    margin-bottom: 3px;
+
+    font-size: 10px;
+
+    text-align: left;
+
+    transition: 0.25s;
+}
+
+.nav-item:hover {
+
+    background:
+        rgba(139,92,246,0.10);
+
+    color: white;
+
+    transform: translateX(2px);
+}
+
+.nav-item.active {
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(139,92,246,0.22),
+            rgba(139,92,246,0.06)
+        );
+
+    color: #c4b5fd;
+
+    box-shadow:
+        inset 3px 0 #8b5cf6,
+        0 0 20px rgba(139,92,246,0.08);
+}
+
+.nav-icon {
+
+    width: 18px;
+
+    text-align: center;
+
+    font-size: 14px;
+}
+
+.nav-arrow {
+    margin-left: auto;
+}
+
+/* UPGRADE */
+
+.upgrade {
+
+    position: absolute;
+
+    left: 13px;
+    right: 13px;
+
+    bottom: 15px;
+
+    border:
+        1px solid
+        rgba(139,92,246,0.30);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139,92,246,0.12),
+            rgba(236,72,153,0.05)
+        );
+
+    border-radius: 9px;
+
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.upgrade strong {
+    font-size: 9px;
+}
+
+.upgrade span {
+    font-size: 7px;
+    color: #77738b;
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main {
+
+    flex: 1;
+
+    min-width: 0;
+
+    height: 100vh;
+
+    overflow-y: auto;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(139,92,246,0.06),
+            transparent 30%
+        );
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+
+    height: 62px;
+
+    border-bottom:
+        1px solid var(--border);
+
+    background:
+        rgba(8,7,16,0.92);
+
+    backdrop-filter:
+        blur(18px);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding:
+        0 18px;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 20;
+}
+
+/* SEARCH */
+
+.search {
+
+    width: 360px;
+
+    height: 34px;
+
+    background:
+        rgba(255,255,255,0.035);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 7px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 0 10px;
+
+    color: #77748b;
+
+    transition: 0.2s;
+}
+
+.search:focus-within {
+
+    border-color:
+        rgba(139,92,246,0.7);
+
+    box-shadow:
+        0 0 20px
+        rgba(139,92,246,0.12);
+}
+
+.search input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    background: transparent;
+
+    border: none;
+
+    outline: none;
+
+    color: white;
+
+    font-size: 9px;
+}
+
+.search-key {
+
+    border:
+        1px solid #343142;
+
+    padding:
+        3px 6px;
+
+    border-radius: 4px;
+
+    font-size: 7px;
+
+    color: #858196;
+}
+
+/* HEADER RIGHT */
+
+.header-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    color: #858297;
+}
+
+.credits {
+
+    height: 30px;
+
+    padding:
+        0 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    background:
+        rgba(139,92,246,0.08);
+
+    border:
+        1px solid
+        rgba(139,92,246,0.3);
+
+    border-radius: 6px;
+
+    color: #a5a1b5;
+
+    font-size: 8px;
+}
+
+.credits .bolt {
+    color: #c4b5fd;
+}
+
+.credits strong {
+    color: #c4b5fd;
+}
+
+.header-icon {
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.header-icon:hover {
+    color: white;
+}
+
+.profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+.avatar {
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5cf6,
+            #ec4899
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,0.25);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 8px;
+
+    font-weight: bold;
+
+    color: white;
+
+    box-shadow:
+        0 0 15px
+        rgba(139,92,246,0.3);
+}
+
+.profile-name {
+    font-size: 9px;
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content {
+
+    max-width: 1180px;
+
+    margin: auto;
+
+    padding:
+        20px 20px 50px;
+}
+
+/* WELCOME */
+
+.welcome h1 {
+
+    font-size: 22px;
+
+    font-weight: 700;
+}
+
+.welcome h1 span {
+
+    background:
+        linear-gradient(
+            90deg,
+            #a78bfa,
+            #22d3ee,
+            #ec4899
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.welcome p {
+
+    margin-top: 5px;
+
+    color: var(--muted);
+
+    font-size: 9px;
+}
+
+/* =========================================================
+   3D PIPELINE
+========================================================= */
+
+.pipeline {
+
+    height: 230px;
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    overflow: hidden;
+}
+
+.pipeline-line {
+
+    position: absolute;
+
+    left: 4%;
+    right: 4%;
+
+    top: 57%;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8b5cf6,
+            #22d3ee,
+            #ec4899,
+            #f59e0b
+        );
+
+    box-shadow:
+        0 0 10px #8b5cf6,
+        0 0 25px rgba(139,92,246,0.4);
+
+    opacity: 0.8;
+}
+
+.stage {
+
+    width: 92px;
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+}
+
+.stage-number {
+
+    color: #b4b0c5;
+
+    font-size: 7px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+.stage-card {
+
+    height: 66px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.17);
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(139,92,246,0.18),
+            rgba(13,12,24,0.95)
+        );
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    color: #c4b5fd;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.45),
+        inset 0 1px rgba(255,255,255,0.08);
+
+    transform:
+        perspective(400px)
+        rotateX(4deg);
+
+    transition: 0.3s;
+}
+
+.stage-card:hover {
+
+    transform:
+        perspective(400px)
+        rotateX(0deg)
+        translateY(-7px)
+        scale(1.04);
+
+    border-color:
+        rgba(167,139,250,0.8);
+
+    box-shadow:
+        0 15px 35px
+        rgba(139,92,246,0.25);
+}
+
+.stage-icon {
+    font-size: 20px;
+}
+
+.stage-title {
+
+    font-size: 7px;
+
+    color: #e6e2f2;
+
+    font-weight: bold;
+}
+
+.stage-glow {
+
+    width: 45px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    margin: 9px auto;
+
+    filter: blur(4px);
+
+    opacity: 0.8;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8b5cf6,
+            #22d3ee
+        );
+
+    box-shadow:
+        0 0 15px
+        #8b5cf6;
+}
+
+/* =========================================================
+   AI ENGINE
+========================================================= */
+
+.ai-engine {
+
+    width: 120px;
+    height: 170px;
+
+    position: relative;
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.engine-box {
+
+    width: 78px;
+    height: 78px;
+
+    border:
+        1px solid
+        #a78bfa;
+
+    border-radius: 14px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(139,92,246,0.4),
+            #0d0a18 70%
+        );
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: #c4b5fd;
+
+    box-shadow:
+        0 0 30px
+        rgba(139,92,246,0.5);
+
+    animation:
+        pulse 3s infinite;
+}
+
+@keyframes pulse {
+
+    0%,100% {
+        box-shadow:
+            0 0 25px
+            rgba(139,92,246,0.4);
+    }
+
+    50% {
+        box-shadow:
+            0 0 50px
+            rgba(34,211,238,0.45);
+    }
+}
+
+.engine-box strong {
+    font-size: 22px;
+}
+
+.engine-box small {
+
+    font-size: 5px;
+
+    margin-top: 3px;
+
+    color: #ddd6fe;
+}
+
+.orbit {
+
+    position: absolute;
+
+    width: 118px;
+    height: 48px;
+
+    border:
+        1px solid
+        rgba(34,211,238,0.7);
+
+    border-radius: 50%;
+
+    animation:
+        rotateOrbit 6s linear infinite;
+}
+
+.orbit.one {
+    transform: rotate(-24deg);
+}
+
+.orbit.two {
+
+    transform: rotate(54deg);
+
+    border-color:
+        rgba(236,72,153,0.55);
+
+    animation-direction: reverse;
+
+    opacity: 0.7;
+}
+
+@keyframes rotateOrbit {
+
+    from {
+        transform:
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            rotate(360deg);
+    }
+}
+
+.engine-label {
+
+    position: absolute;
+
+    bottom: 7px;
+
+    font-size: 6px;
+
+    color: #77738b;
+
+    letter-spacing: 1px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.hero-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-bottom: 16px;
+}
+
+.new-project {
+
+    height: 35px;
+
+    padding:
+        0 17px;
+
+    border:
+        1px solid
+        #a78bfa;
+
+    border-radius: 6px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5cf6,
+            #ec4899
+        );
+
+    color: white;
+
+    font-size: 9px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 0 20px
+        rgba(139,92,246,0.25);
+
+    transition: 0.25s;
+}
+
+.new-project:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 30px
+        rgba(139,92,246,0.35);
+}
+
+.view-project {
+
+    height: 35px;
+
+    padding:
+        0 16px;
+
+    border:
+        1px solid #403b52;
+
+    border-radius: 6px;
+
+    background: #12101d;
+
+    color: #d7d3e4;
+
+    font-size: 9px;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.view-project:hover {
+
+    border-color:
+        #8b5cf6;
+
+    color: white;
+}
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap: 8px;
+
+    margin-bottom: 8px;
+}
+
+.stat-card {
+
+    min-height: 94px;
+
+    padding: 11px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24,21,39,0.95),
+            rgba(10,9,17,0.95)
+        );
+
+    box-shadow:
+        var(--shadow);
+
+    transition: 0.25s;
+}
+
+.stat-card:hover {
+
+    transform:
+        translateY(-3px);
+
+    border-color:
+        rgba(139,92,246,0.35);
+}
+
+.stat-title {
+
+    color: #aaa6ba;
+
+    font-size: 8px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+}
+
+.stat-symbol {
+
+    color: #a78bfa;
+
+    font-size: 14px;
+}
+
+.stat-value {
+
+    margin-top: 9px;
+
+    font-size: 21px;
+
+    font-weight: 800;
+}
+
+.stat-change {
+
+    margin-top: 5px;
+
+    color: #22c55e;
+
+    font-size: 7px;
+
+    font-weight: bold;
+}
+
+.stat-change span {
+
+    color: #646075;
+
+    margin-left: 3px;
+
+    font-weight: normal;
+}
+
+/* QUALITY */
+
+.quality-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 8px;
+}
+
+.quality-circle {
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    border:
+        4px solid #272438;
+
+    border-top-color:
+        #22d3ee;
+
+    border-right-color:
+        #8b5cf6;
+
+    border-bottom-color:
+        #ec4899;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #c4b5fd;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+.quality-text {
+
+    font-size: 8px;
+
+    font-weight: bold;
+}
+
+/* =========================================================
+   LOWER GRID
+========================================================= */
+
+.lower-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1.2fr 1fr;
+
+    gap: 8px;
+}
+
+.panel {
+
+    min-height: 210px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(18,16,29,0.98),
+            rgba(8,7,14,0.98)
+        );
+
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,0.25);
+}
+
+.panel-header {
+
+    height: 40px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.06);
+
+    padding:
+        0 11px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.panel-header h3 {
+    font-size: 9px;
+}
+
+.dots {
+
+    color: #77738b;
+
+    letter-spacing: 2px;
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   PROJECTS
+========================================================= */
+
+.project {
+
+    height: 53px;
+
+    margin:
+        0 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.04);
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.project:hover {
+
+    padding-left: 4px;
+
+    background:
+        rgba(139,92,246,0.04);
+}
+
+.project-icon {
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 7px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 9px;
+
+    font-weight: bold;
+}
+
+.project-icon.green {
+
+    color: #67e8f9;
+
+    background:
+        rgba(34,211,238,0.13);
+}
+
+.project-icon.purple {
+
+    color: #c4b5fd;
+
+    background:
+        rgba(139,92,246,0.15);
+}
+
+.project-icon.red {
+
+    color: #f9a8d4;
+
+    background:
+        rgba(236,72,153,0.13);
+}
+
+.project-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.project-name {
+
+    font-size: 8px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.project-tech {
+
+    color: #686478;
+
+    font-size: 6px;
+}
+
+.project-progress {
+
+    color: #a78bfa;
+
+    font-size: 8px;
+
+    font-weight: bold;
+}
+
+/* =========================================================
+   BUILD PIPELINE
+========================================================= */
+
+.build {
+
+    position: relative;
+
+    height: 171px;
+}
+
+.build-step {
+
+    position: absolute;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+.build-step.left {
+    left: 14px;
+}
+
+.build-step.right {
+    right: 14px;
+}
+
+.build-step.top {
+    top: 25px;
+}
+
+.build-step.bottom {
+    bottom: 23px;
+}
+
+.build-icon {
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+
+    border:
+        2px solid
+        #8b5cf6;
+
+    color: #a78bfa;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 7px;
+}
+
+.build-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.build-info strong {
+    font-size: 7px;
+}
+
+.build-info span {
+
+    font-size: 6px;
+
+    color: #22d3ee;
+}
+
+.waiting {
+    color: #656176;
+}
+
+.waiting .build-icon {
+
+    border-color:
+        #514d60;
+
+    color:
+        #514d60;
+}
+
+.waiting .build-info span {
+    color: #5d596d;
+}
+
+/* PROGRESS */
+
+.progress {
+
+    position: absolute;
+
+    width: 86px;
+    height: 86px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    border:
+        5px solid #272438;
+
+    border-top-color:
+        #8b5cf6;
+
+    border-right-color:
+        #22d3ee;
+
+    border-bottom-color:
+        #ec4899;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    box-shadow:
+        0 0 25px
+        rgba(139,92,246,0.18);
+}
+
+.progress strong {
+
+    font-size: 18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #a78bfa,
+            #22d3ee
+        );
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+}
+
+.progress span {
+
+    color: #7b768c;
+
+    font-size: 6px;
+
+    margin-top: 2px;
+}
+
+/* =========================================================
+   ACTIVITY
+========================================================= */
+
+.activity {
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding:
+        0 10px;
+}
+
+.activity-icon {
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(139,92,246,0.15);
+
+    color: #a78bfa;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 9px;
+}
+
+.activity-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.activity-info strong {
+    font-size: 7px;
+}
+
+.activity-info span {
+
+    font-size: 6px;
+
+    color: #666276;
+}
+
+.activity-time {
+
+    font-size: 6px;
+
+    color: #696477;
+}
+
+/* =========================================================
+   AI PANEL
+========================================================= */
+
+.ai-panel {
+
+    width: 315px;
+
+    min-width: 315px;
+
+    height: 100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0c0a14,
+            #080711
+        );
+
+    border-left:
+        1px solid var(--border);
+
+    display: flex;
+
+    flex-direction: column;
+
+    box-shadow:
+        -15px 0 40px
+        rgba(0,0,0,0.25);
+}
+
+/* AI TOP */
+
+.ai-top {
+
+    height: 150px;
+
+    position: relative;
+
+    padding: 10px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: flex-end;
+
+    gap: 4px;
+}
+
+.ai-title {
+
+    font-size: 9px;
+
+    font-weight: bold;
+}
+
+.ai-subtitle {
+
+    color: #6f6b80;
+
+    font-size: 6px;
+}
+
+.close-ai {
+
+    position: absolute;
+
+    top: 9px;
+    right: 9px;
+
+    background: transparent;
+
+    border: none;
+
+    color: #77738a;
+
+    font-size: 16px;
+}
+
+/* ROBOT */
+
+.robot {
+
+    position: absolute;
+
+    right: 35px;
+    top: 15px;
+
+    width: 75px;
+    height: 85px;
+}
+
+.robot-head {
+
+    width: 47px;
+    height: 39px;
+
+    position: absolute;
+
+    left: 12px;
+    top: 0;
+
+    border:
+        1px solid
+        #a78bfa;
+
+    border-radius:
+        50% 50% 45% 45%;
+
+    background:
+        radial-gradient(
+            circle,
+            #241842,
+            #090812
+        );
+
+    box-shadow:
+        0 0 18px
+        rgba(139,92,246,0.3);
+}
+
+.robot-eye {
+
+    width: 14px;
+    height: 14px;
+
+    background:
+        #22d3ee;
+
+    border-radius: 50%;
+
+    position: absolute;
+
+    right: 3px;
+    top: 11px;
+
+    box-shadow:
+        0 0 15px
+        #22d3ee;
+}
+
+.robot-body {
+
+    width: 52px;
+    height: 31px;
+
+    position: absolute;
+
+    left: 9px;
+    top: 39px;
+
+    border:
+        1px solid
+        #ec4899;
+
+    border-radius: 8px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: #f9a8d4;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    background:
+        rgba(236,72,153,0.08);
+}
+
+.robot-arm {
+
+    position: absolute;
+
+    width: 12px;
+    height: 27px;
+
+    border:
+        1px solid
+        #22d3ee;
+
+    border-radius: 8px;
+
+    top: 43px;
+}
+
+.robot-arm.left {
+
+    left: 0;
+
+    transform:
+        rotate(17deg);
+}
+
+.robot-arm.right {
+
+    right: 1px;
+
+    transform:
+        rotate(-17deg);
+}
+
+/* AI ACTIONS */
+
+.ai-actions {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 5px;
+
+    padding:
+        0 9px 10px;
+}
+
+.ai-action {
+
+    height: 31px;
+
+    background:
+        #12101d;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 5px;
+
+    color: #aaa6b9;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding:
+        0 8px;
+
+    font-size: 7px;
+
+    transition: 0.2s;
+}
+
+.ai-action:hover {
+
+    border-color:
+        rgba(139,92,246,0.55);
+
+    color:
+        #c4b5fd;
+
+    background:
+        rgba(139,92,246,0.08);
+}
+
+.ai-action-icon {
+
+    color:
+        #a78bfa;
+
+    font-size: 11px;
+}
+
+/* TABS */
+
+.ai-tabs {
+
+    height: 32px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 18px;
+
+    padding:
+        0 10px;
+
+    border-top:
+        1px solid #181522;
+
+    border-bottom:
+        1px solid #181522;
+}
+
+.ai-tab {
+
+    padding-bottom: 8px;
+
+    color: #625e70;
+
+    font-size: 7px;
+
+    cursor: pointer;
+}
+
+.ai-tab.active {
+
+    color: #a78bfa;
+
+    border-bottom:
+        2px solid
+        #8b5cf6;
+}
+
+/* CHAT */
+
+.chat {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 10px;
+}
+
+.user-message {
+
+    margin-left: 28px;
+
+    padding: 9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139,92,246,0.15),
+            rgba(236,72,153,0.06)
+        );
+
+    border:
+        1px solid
+        rgba(139,92,246,0.15);
+
+    border-radius: 7px;
+
+    color: #c0bccb;
+
+    font-size: 7px;
+
+    line-height: 1.6;
+
+    margin-bottom: 7px;
+}
+
+.ai-message {
+
+    margin-top: 7px;
+
+    padding: 9px;
+
+    background:
+        #0f0d18;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 7px;
+}
+
+.ai-message p {
+
+    color: #aaa5b7;
+
+    font-size: 7px;
+
+    line-height: 1.6;
+
+    margin-bottom: 9px;
+}
+
+.plan-title {
+
+    font-size: 7px;
+
+    font-weight: bold;
+
+    margin-bottom: 5px;
+}
+
+.plan-item {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 5px 0;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.04);
+
+    color: #8e899d;
+
+    font-size: 6.5px;
+}
+
+.check {
+
+    color: #22d3ee;
+
+    font-size: 10px;
+}
+
+/* FILE */
+
+.file {
+
+    margin-top: 8px;
+
+    padding: 7px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 5px;
+
+    background:
+        #13111e;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+.file-icon {
+
+    width: 20px;
+    height: 20px;
+
+    background:
+        rgba(139,92,246,0.2);
+
+    border-radius: 4px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: #c4b5fd;
+
+    font-size: 6px;
+
+    font-weight: bold;
+}
+
+.file-info {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.file-info strong {
+    font-size: 7px;
+}
+
+.file-info span {
+
+    font-size: 6px;
+
+    color: #22d3ee;
+}
+
+.file-arrow {
+
+    color: #77738a;
+
+    font-size: 10px;
+}
+
+/* CHAT INPUT */
+
+.chat-input {
+
+    height: 36px;
+
+    margin:
+        8px 9px 0;
+
+    display: flex;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 6px;
+
+    background:
+        #0b0912;
+}
+
+.chat-input input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: white;
+
+    padding:
+        0 8px;
+
+    font-size: 7px;
+}
+
+.send {
+
+    width: 35px;
+
+    background: transparent;
+
+    border: none;
+
+    color: #a78bfa;
+
+    font-size: 13px;
+}
+
+.send:hover {
+    color: #22d3ee;
+}
+
+.ai-footer {
+
+    text-align: center;
+
+    color: #4d4959;
+
+    font-size: 6px;
+
+    padding: 7px;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+
+    position: fixed;
+
+    right: 335px;
+
+    bottom: 25px;
+
+    background:
+        #18132b;
+
+    border:
+        1px solid
+        #8b5cf6;
+
+    color:
+        #c4b5fd;
+
+    padding:
+        10px 15px;
+
+    border-radius: 7px;
+
+    font-size: 8px;
+
+    opacity: 0;
+
+    transform:
+        translateY(15px);
+
+    pointer-events: none;
+
+    transition: 0.3s;
+
+    z-index: 100;
+}
+
+.toast.show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,0.72);
+
+    backdrop-filter:
+        blur(8px);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 200;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+
+    width: 440px;
+
+    max-width: 90%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #171326,
+            #0c0a14
+        );
+
+    border:
+        1px solid
+        rgba(139,92,246,0.35);
+
+    border-radius: 12px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,0.65);
+}
+
+.modal-box h2 {
+
+    font-size: 17px;
+
+    margin-bottom: 5px;
+}
+
+.modal-box p {
+
+    font-size: 8px;
+
+    color: #77738a;
+
+    margin-bottom: 18px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+
+    display: block;
+
+    font-size: 8px;
+
+    color: #aaa5b7;
+
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+
+    width: 100%;
+
+    background:
+        #0c0a13;
+
+    border:
+        1px solid #302b3c;
+
+    border-radius: 6px;
+
+    padding:
+        9px;
+
+    color: white;
+
+    outline: none;
+
+    font-size: 9px;
+}
+
+.form-group textarea {
+
+    height: 80px;
+
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+
+    border-color:
+        #8b5cf6;
+
+    box-shadow:
+        0 0 15px
+        rgba(139,92,246,0.12);
+}
+
+.modal-buttons {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 7px;
+
+    margin-top: 18px;
+}
+
+.cancel-btn {
+
+    padding:
+        9px 15px;
+
+    border:
+        1px solid #393445;
+
+    border-radius: 6px;
+
+    background:
+        #12101a;
+
+    color: #aaa5b7;
+
+    font-size: 8px;
+}
+
+.create-btn {
+
+    padding:
+        9px 15px;
+
+    border:
+        1px solid #8b5cf6;
+
+    border-radius: 6px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5cf6,
+            #ec4899
+        );
+
+    color: white;
+
+    font-size: 8px;
+
+    font-weight: bold;
+}
+
+/* =========================================================
+   WORKFLOW MODAL
+========================================================= */
+
+.workflow-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,0.75);
+
+    backdrop-filter:
+        blur(8px);
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    z-index: 250;
+}
+
+.workflow-modal.show {
+    display: flex;
+}
+
+.workflow-box {
+
+    width: 700px;
+
+    max-width: 92%;
+
+    max-height: 85vh;
+
+    overflow-y: auto;
+
+    background:
+        linear-gradient(
+            145deg,
+            #171326,
+            #0a0911
+        );
+
+    border:
+        1px solid
+        rgba(139,92,246,0.4);
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,0.7);
+}
+
+.workflow-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    margin-bottom: 18px;
+}
+
+.workflow-top h2 {
+
+    font-size: 17px;
+}
+
+.workflow-top p {
+
+    color: #77738a;
+
+    font-size: 8px;
+
+    margin-top: 4px;
+}
+
+.close-workflow {
+
+    background: transparent;
+
+    border: none;
+
+    color: #77738a;
+
+    font-size: 18px;
+}
+
+.workflow-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 9px;
+}
+
+.workflow-card {
+
+    padding: 15px;
+
+    min-height: 130px;
+
+    border:
+        1px solid #2e293b;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(139,92,246,0.08),
+            rgba(255,255,255,0.015)
+        );
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.workflow-card:hover {
+
+    transform:
+        translateY(-4px);
+
+    border-color:
+        #8b5cf6;
+
+    box-shadow:
+        0 10px 30px
+        rgba(139,92,246,0.15);
+}
+
+.workflow-icon {
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 8px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        rgba(139,92,246,0.14);
+
+    color: #c4b5fd;
+
+    margin-bottom: 10px;
+
+    font-size: 15px;
+}
+
+.workflow-card h3 {
+
+    font-size: 9px;
+
+    margin-bottom: 6px;
+}
+
+.workflow-card p {
+
+    color: #747081;
+
+    font-size: 7px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1200px) {
+
+    .sidebar {
+
+        width: 190px;
+
+        min-width: 190px;
+    }
+
+    .ai-panel {
+
+        width: 285px;
+
+        min-width: 285px;
+    }
+
+    .pipeline {
+        gap: 4px;
+    }
+
+    .stage {
+        width: 76px;
+    }
+}
+
+@media(max-width:1000px) {
+
+    .ai-panel {
+        display: none;
+    }
+
+    .lower-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .stats {
+
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+
+    .toast {
+        right: 25px;
+    }
+}
+
+@media(max-width:750px) {
+
+    body {
+        overflow: auto;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .header {
+        padding: 0 10px;
+    }
+
+    .search {
+        width: 45%;
+    }
+
+    .profile-name {
+        display: none;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .pipeline {
+
+        overflow-x: auto;
+
+        justify-content:
+            flex-start;
+
+        min-width: 700px;
+    }
+
+    .stats {
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .lower-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .workflow-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+    }
+}
+
+@media(max-width:500px) {
+
+    .credits {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons {
+
+        flex-direction:
+            column;
+    }
+
+    .new-project,
+    .view-project {
+        width: 100%;
+    }
+
+    .workflow-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-symbol">
+            B
+        </div>
+
+        <div class="logo-text">
+            BuildMind<span>-AI</span>
+        </div>
+
+    </div>
+
+    <div class="menu-label">
+        MAIN
+    </div>
+
+    <button class="nav-item active"
+        onclick="changePage(this,'Dashboard')">
+
+        <span class="nav-icon">▦</span>
+        <span>Dashboard</span>
+        <span class="nav-arrow">›</span>
+
+    </button>
+
+    <button class="nav-item"
+        onclick="changePage(this,'Projects')">
+
+        <span class="nav-icon">▣</span>
+        <span>Projects</span>
+
+    </button>
+
+    <button class="nav-item"
+        onclick="openWorkflow()">
+
+        <span class="nav-icon">✦</span>
+        <span>Software Generator</span>
+
+    </button>
+
+    <button class="nav-item"
+        onclick="openWorkflowStep('AI Code Generator')">
+
+        <span class="nav-icon">&lt;/&gt;</span>
+        <span>Code Workspace</span>
+
+    </button>
+
+    <button class="nav-item"
+        onclick="openWorkflowStep('Code Review')">
+
+        <span class="nav-icon">⌕</span>
+        <span>Code Review</span>
+
+    </button>
+
+    <button class="nav-item"
+        onclick="openWorkflowStep('Tests')">
+
+        <span class="nav-icon">◇</span>
+        <span>Tests</span>
+
+    </button>
+
+    <button class="nav-item"
+        onclick="openWorkflowStep('Documentation')">
+
+        <span class="nav-icon">▤</span>
+        <span>Documentation</span>
+
+    </button>
+
+    <button class="nav-item"
+        onclick="showMessage('Export options opened')">
+
+        <span class="nav-icon">⇩</span>
+        <span>Export</span>
+
+    </button>
+
+    <div class="menu-label system">
+        SYSTEM
+    </div>
+
+    <button class="nav-item"
+        onclick="showMessage('Deployment manager opened')">
+
+        <span class="nav-icon">🚀</span>
+        <span>Deployments</span>
+
+    </button>
+
+    <button class="nav-item"
+        onclick="showMessage('AI Agents opened')">
+
+        <span class="nav-icon">◉</span>
+        <span>AI Agents</span>
+
+    </button>
+
+    <button class="nav-item"
+        onclick="showMessage('Settings opened')">
+
+        <span class="nav-icon">⚙</span>
+        <span>Settings</span>
+
+    </button>
+
+    <div class="upgrade">
+
+        <strong>
+            Upgrade to Pro
+        </strong>
+
+        <span>
+            Unlock advanced AI tools
+        </span>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+<header class="header">
+
+    <div class="search">
+
+        <span>
+            ⌕
+        </span>
+
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="Search anything..."
+        >
+
+        <span class="search-key">
+            Ctrl K
+        </span>
+
+    </div>
+
+    <div class="header-right">
+
+        <button class="credits">
+
+            <span class="bolt">
+                ⚡
+            </span>
+
+            Credits
+
+            <strong>
+                12,648
+            </strong>
+
+        </button>
+
+        <span
+            class="header-icon"
+            onclick="showMessage('Notifications opened')">
+            ♧
+        </span>
+
+        <span
+            class="header-icon"
+            onclick="showMessage('Help center opened')">
+            ?
+        </span>
+
+        <span
+            class="header-icon"
+            onclick="showMessage('Settings opened')">
+            ⚙
+        </span>
+
+        <div class="profile">
+
+            <div class="avatar">
+                PK
+            </div>
+
+            <span class="profile-name">
+                Parvati
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<div class="content">
+
+<!-- WELCOME -->
+
+<section class="welcome">
+
+    <h1>
+        Welcome back,
+        <span>Parvati!</span>
+    </h1>
+
+    <p>
+        What are we building today?
+        Let AI guide your complete software development process.
+    </p>
+
+</section>
+
+
+<!-- =========================================================
+     DEVELOPMENT PIPELINE
+========================================================= -->
+
+<section class="pipeline">
+
+    <div class="pipeline-line"></div>
+
+    <div class="stage"
+        onclick="openWorkflowStep('Idea Analyzer')">
+
+        <div class="stage-number">
+            #1
+        </div>
+
+        <div class="stage-card">
+
+            <div class="stage-icon">
+                💡
+            </div>
+
+            <div class="stage-title">
+                IDEA ANALYZER
+            </div>
+
+        </div>
+
+        <div class="stage-glow"></div>
+
+    </div>
+
+
+    <div class="stage"
+        onclick="openWorkflowStep('Requirements')">
+
+        <div class="stage-number">
+            #2
+        </div>
+
+        <div class="stage-card">
+
+            <div class="stage-icon">
+                📄
+            </div>
+
+            <div class="stage-title">
+                REQUIREMENTS
+            </div>
+
+        </div>
+
+        <div class="stage-glow"></div>
+
+    </div>
+
+
+    <div class="stage"
+        onclick="openWorkflowStep('Architecture')">
+
+        <div class="stage-number">
+            #3
+        </div>
+
+        <div class="stage-card">
+
+            <div class="stage-icon">
+                🏗️
+            </div>
+
+            <div class="stage-title">
+                ARCHITECTURE
+            </div>
+
+        </div>
+
+        <div class="stage-glow"></div>
+
+    </div>
+
+
+    <!-- AI ENGINE -->
+
+    <div class="ai-engine">
+
+        <div class="orbit one"></div>
+
+        <div class="orbit two"></div>
+
+        <div class="engine-box">
+
+            <strong>
+                BM
+            </strong>
+
+            <small>
+                AI ENGINE
+            </small>
+
+        </div>
+
+        <div class="engine-label">
+            POWERING YOUR IDEA
+        </div>
+
+    </div>
+
+
+    <div class="stage"
+        onclick="openWorkflowStep('Database')">
+
+        <div class="stage-number">
+            #4
+        </div>
+
+        <div class="stage-card">
+
+            <div class="stage-icon">
+                🗄️
+            </div>
+
+            <div class="stage-title">
+                DATABASE
+            </div>
+
+        </div>
+
+        <div class="stage-glow"></div>
+
+    </div>
+
+
+    <div class="stage"
+        onclick="openWorkflowStep('API Generator')">
+
+        <div class="stage-number">
+            #5
+        </div>
+
+        <div class="stage-card">
+
+            <div class="stage-icon">
+                🔌
+            </div>
+
+            <div class="stage-title">
+                API GENERATOR
+            </div>
+
+        </div>
+
+        <div class="stage-glow"></div>
+
+    </div>
+
+
+    <div class="stage"
+        onclick="openWorkflowStep('AI Code Generator')">
+
+        <div class="stage-number">
+            #6
+        </div>
+
+        <div class="stage-card">
+
+            <div class="stage-icon">
+                &lt;/&gt;
+            </div>
+
+            <div class="stage-title">
+                AI CODE
+            </div>
+
+        </div>
+
+        <div class="stage-glow"></div>
+
+    </div>
+
+</section>
+
+
+<!-- BUTTONS -->
+
+<div class="hero-buttons">
+
+    <button
+        class="new-project"
+        onclick="openProjectModal()">
+
+        ＋ New Software Project ✨
+
+    </button>
+
+    <button
+        class="view-project"
+        onclick="showMessage('All projects loaded')">
+
+        View All Projects →
+
+    </button>
+
+</div>
+
+
+<!-- =========================================================
+     STATISTICS
+========================================================= -->
+
+<section class="stats">
+
+    <div class="stat-card">
+
+        <div class="stat-title">
+
+            <span class="stat-symbol">
+                ▣
+            </span>
+
+            Total Projects
+
+        </div>
+
+        <div class="stat-value"
+             id="projectCount">
+            24
+        </div>
+
+        <div class="stat-change">
+            ↗ 12%
+            <span>
+                this month
+            </span>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-title">
+
+            <span class="stat-symbol">
+                ✦
+            </span>
+
+            AI Generations
+
+        </div>
+
+        <div class="stat-value">
+            1,248
+        </div>
+
+        <div class="stat-change">
+            ↗ 18%
+            <span>
+                this month
+            </span>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-title">
+
+            <span class="stat-symbol">
+                ▤
+            </span>
+
+            Generated Files
+
+        </div>
+
+        <div class="stat-value">
+            8,540
+        </div>
+
+        <div class="stat-change">
+            ↗ 22%
+            <span>
+                this month
+            </span>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-title">
+
+            <span class="stat-symbol">
+                ◇
+            </span>
+
+            Tests Generated
+
+        </div>
+
+        <div class="stat-value">
+            3,247
+        </div>
+
+        <div class="stat-change">
+            ↗ 16%
+            <span>
+                this month
+            </span>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-title">
+
+            <span class="stat-symbol">
+                ✓
+            </span>
+
+            Code Quality Score
+
+        </div>
+
+        <div class="quality-row">
+
+            <div class="quality-circle">
+                92
+            </div>
+
+            <div class="quality-text">
+                Excellent
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     LOWER DASHBOARD
+========================================================= -->
+
+<section class="lower-grid">
+
+
+<!-- RECENT PROJECTS -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h3>
+            Recent Projects
+        </h3>
+
+        <span class="dots">
+            •••
+        </span>
+
+    </div>
+
+
+    <div class="project"
+         onclick="showProject(
+         'AI Driven Guiding System',
+         'React, Node.js, MySQL, Artificial Intelligence',
+         'An intelligent web platform that transforms natural language software ideas into requirements, architecture, database design, APIs, code, tests and documentation.')">
+
+        <div class="project-icon green">
+            B
+        </div>
+
+        <div class="project-info">
+
+            <div class="project-name">
+                AI Driven Guiding System
+            </div>
+
+            <div class="project-tech">
+                React, Node.js, MySQL, AI
+            </div>
+
+        </div>
+
+        <div class="project-progress">
+            75%
+        </div>
+
+    </div>
+
+
+    <div class="project"
+         onclick="showProject(
+         'E-Commerce Platform',
+         'React, Node.js, MongoDB',
+         'A modern e-commerce platform with product management, shopping cart, authentication, orders and payment-ready architecture.')">
+
+        <div class="project-icon purple">
+            E
+        </div>
+
+        <div class="project-info">
+
+            <div class="project-name">
+                E-Commerce Platform
+            </div>
+
+            <div class="project-tech">
+                React, Node.js, MongoDB
+            </div>
+
+        </div>
+
+        <div class="project-progress">
+            82%
+        </div>
+
+    </div>
+
+
+    <div class="project"
+         onclick="showProject(
+         'AI Interview Platform',
+         'Next.js, FastAPI, Redis',
+         'An AI-powered interview platform that creates questions, evaluates answers and provides performance feedback.')">
+
+        <div class="project-icon red">
+            A
+        </div>
+
+        <div class="project-info">
+
+            <div class="project-name">
+                AI Interview Platform
+            </div>
+
+            <div class="project-tech">
+                Next.js, FastAPI, Redis
+            </div>
+
+        </div>
+
+        <div class="project-progress">
+            60%
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- BUILD PIPELINE -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h3>
+            Build Pipeline
+        </h3>
+
+        <span class="dots">
+            •••
+        </span>
+
+    </div>
+
+    <div class="build">
+
+
+        <div class="build-step left top">
+
+            <div class="build-icon">
+                ✓
+            </div>
+
+            <div class="build-info">
+
+                <strong>
+                    Requirements
+                </strong>
+
+                <span>
+                    Completed
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="build-step right top">
+
+            <div class="build-icon">
+                ◷
+            </div>
+
+            <div class="build-info">
+
+                <strong>
+                    Backend
+                </strong>
+
+                <span>
+                    In Progress
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="build-step left bottom">
+
+            <div class="build-icon">
+                ✓
+            </div>
+
+            <div class="build-info">
+
+                <strong>
+                    Architecture
+                </strong>
+
+                <span>
+                    Completed
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="build-step right bottom waiting">
+
+            <div class="build-icon">
+                ○
+            </div>
+
+            <div class="build-info">
+
+                <strong>
+                    Frontend
+                </strong>
+
+                <span>
+                    Waiting
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="progress">
+
+            <strong>
+                75%
+            </strong>
+
+            <span>
+                In Progress
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ACTIVITY -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h3>
+            Recent Activity
+        </h3>
+
+        <span class="dots">
+            •••
+        </span>
+
+    </div>
+
+
+    <div class="activity">
+
+        <div class="activity-icon">
+            🏗️
+        </div>
+
+        <div class="activity-info">
+
+            <strong>
+                Architecture generated
+            </strong>
+
+            <span>
+                AI Driven Guiding System
+            </span>
+
+        </div>
+
+        <div class="activity-time">
+            2m ago
+        </div>
+
+    </div>
+
+
+    <div class="activity">
+
+        <div class="activity-icon">
+            🗄️
+        </div>
+
+        <div class="activity-info">
+
+            <strong>
+                Database schema created
+            </strong>
+
+            <span>
+                AI Driven Guiding System
+            </span>
+
+        </div>
+
+        <div class="activity-time">
+            5m ago
+        </div>
+
+    </div>
+
+
+    <div class="activity">
+
+        <div class="activity-icon">
+            🔌
+        </div>
+
+        <div class="activity-info">
+
+            <strong>
+                API endpoint generated
+            </strong>
+
+            <span>
+                AI Driven Guiding System
+            </span>
+
+        </div>
+
+        <div class="activity-time">
+            12m ago
+        </div>
+
+    </div>
+
+
+    <div class="activity">
+
+        <div class="activity-icon">
+            &lt;/&gt;
+        </div>
+
+        <div class="activity-info">
+
+            <strong>
+                Backend code generated
+            </strong>
+
+            <span>
+                AI Driven Guiding System
+            </span>
+
+        </div>
+
+        <div class="activity-time">
+            15m ago
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- =========================================================
+     AI CHAT PANEL
+========================================================= -->
+
+<aside class="ai-panel">
+
+    <div class="ai-top">
+
+        <button
+            class="close-ai"
+            onclick="toggleAI()">
+
+            ×
+
+        </button>
+
+
+        <div class="robot">
+
+            <div class="robot-head">
+
+                <div class="robot-eye"></div>
+
+            </div>
+
+            <div class="robot-arm left"></div>
+
+            <div class="robot-arm right"></div>
+
+            <div class="robot-body">
+                BM
+            </div>
+
+        </div>
+
+
+        <div class="ai-title">
+            AI Software Engineer
+        </div>
+
+        <div class="ai-subtitle">
+            Ask me anything about your software project
+        </div>
+
+    </div>
+
+
+    <!-- AI ACTIONS -->
+
+    <div class="ai-actions">
+
+        <button
+            class="ai-action"
+            onclick="aiAction('Explain Code')">
+
+            <span class="ai-action-icon">
+                &lt;/&gt;
+            </span>
+
+            Explain Code
+
+        </button>
+
+
+        <button
+            class="ai-action"
+            onclick="aiAction('Find Bugs')">
+
+            <span class="ai-action-icon">
+                ⚠
+            </span>
+
+            Find Bugs
+
+        </button>
+
+
+        <button
+            class="ai-action"
+            onclick="aiAction('Optimize Code')">
+
+            <span class="ai-action-icon">
+                ◈
+            </span>
+
+            Optimize Code
+
+        </button>
+
+
+        <button
+            class="ai-action"
+            onclick="aiAction('Generate Tests')">
+
+            <span class="ai-action-icon">
+                ✦
+            </span>
+
+            Generate Tests
+
+        </button>
+
+
+        <button
+            class="ai-action"
+            onclick="aiAction('Add Documentation')">
+
+            <span class="ai-action-icon">
+                ▤
+            </span>
+
+            Add Documentation
+
+        </button>
+
+
+        <button
+            class="ai-action"
+            onclick="aiAction('Refactor Code')">
+
+            <span class="ai-action-icon">
+                ↻
+            </span>
+
+            Refactor Code
+
+        </button>
+
+    </div>
+
+
+    <!-- TABS -->
+
+    <div class="ai-tabs">
+
+        <div class="ai-tab active">
+            Chat
+        </div>
+
+        <div class="ai-tab">
+            Context
+        </div>
+
+        <div class="ai-tab">
+            History
+        </div>
+
+    </div>
+
+
+    <!-- CHAT -->
+
+    <div
+        class="chat"
+        id="chat">
+
+        <div class="user-message">
+
+            Hello! I want to build an AI software project.
+
+        </div>
+
+
+        <div class="ai-message">
+
+            <p>
+
+                Hello Parvati! 👋
+
+                I'm your AI Software Engineer.
+
+                I can help you analyze ideas,
+                create requirements,
+                design architecture,
+                create database schemas,
+                generate APIs and plan code.
+
+            </p>
+
+            <div class="plan-title">
+                Available Tools
+            </div>
+
+            <div class="plan-item">
+
+                <span>
+                    Idea Analyzer
+                </span>
+
+                <span class="check">
+                    ✓
+                </span>
+
+            </div>
+
+            <div class="plan-item">
+
+                <span>
+                    Requirements Generator
+                </span>
+
+                <span class="check">
+                    ✓
+                </span>
+
+            </div>
+
+            <div class="plan-item">
+
+                <span>
+                    Architecture Designer
+                </span>
+
+                <span class="check">
+                    ✓
+                </span>
+
+            </div>
+
+            <div class="plan-item">
+
+                <span>
+                    Database Generator
+                </span>
+
+                <span class="check">
+                    ✓
+                </span>
+
+            </div>
+
+            <div class="plan-item">
+
+                <span>
+                    API Generator
+                </span>
+
+                <span class="check">
+                    ✓
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHAT INPUT -->
+
+    <div class="chat-input">
+
+        <input
+            id="chatInput"
+            type="text"
+            placeholder="Ask anything..."
+            autocomplete="off"
+        >
+
+        <button
+            class="send"
+            onclick="sendMessage()">
+
+            ➤
+
+        </button>
+
+    </div>
+
+
+    <div class="ai-footer">
+
+        AI suggestions may need review before production.
+
+    </div>
+
+</aside>
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast">
+
+    Done
+
+</div>
+
+
+<!-- =========================================================
+     NEW PROJECT MODAL
+========================================================= -->
+
+<div
+    class="modal"
+    id="projectModal">
+
+    <div class="modal-box">
+
+        <h2>
+            Create New Software Project
+        </h2>
+
+        <p>
+            Enter your project idea and BuildMind AI
+            will prepare the development workflow.
+        </p>
+
+
+        <div class="form-group">
+
+            <label>
+                Project Name
+            </label>
+
+            <input
+                id="newProjectName"
+                type="text"
+                placeholder="Example: Smart Hospital Management System"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Technology
+            </label>
+
+            <select id="newProjectTech">
+
+                <option>
+                    React, Node.js, MySQL
+                </option>
+
+                <option>
+                    React, FastAPI, PostgreSQL
+                </option>
+
+                <option>
+                    Next.js, Node.js, MongoDB
+                </option>
+
+                <option>
+                    HTML, CSS, JavaScript
+                </option>
+
+                <option>
+                    Python, FastAPI, MySQL
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Project Description
+            </label>
+
+            <textarea
+                id="newProjectDescription"
+                placeholder="Describe what you want to build..."
+            ></textarea>
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+            <button
+                class="cancel-btn"
+                onclick="closeProjectModal()">
+
+                Cancel
+
+            </button>
+
+            <button
+                class="create-btn"
+                onclick="createProject()">
+
+                Create Project ✨
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     WORKFLOW MODAL
+========================================================= -->
+
+<div
+    class="workflow-modal"
+    id="workflowModal">
+
+    <div class="workflow-box">
+
+        <div class="workflow-top">
+
+            <div>
+
+                <h2>
+                    BuildMind AI Software Generator
+                </h2>
+
+                <p>
+                    Complete software development workflow
+                </p>
+
+            </div>
+
+            <button
+                class="close-workflow"
+                onclick="closeWorkflow()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="workflow-grid">
+
+
+            <div
+                class="workflow-card"
+                onclick="runWorkflow('Idea Analyzer')">
+
+                <div class="workflow-icon">
+                    💡
+                </div>
+
+                <h3>
+                    Idea Analyzer
+                </h3>
+
+                <p>
+                    Analyze the project idea and identify
+                    goals, users and major features.
+                </p>
+
+            </div>
+
+
+            <div
+                class="workflow-card"
+                onclick="runWorkflow('Requirements')">
+
+                <div class="workflow-icon">
+                    📄
+                </div>
+
+                <h3>
+                    Requirements
+                </h3>
+
+                <p>
+                    Generate functional and non-functional
+                    software requirements.
+                </p>
+
+            </div>
+
+
+            <div
+                class="workflow-card"
+                onclick="runWorkflow('Architecture')">
+
+                <div class="workflow-icon">
+                    🏗️
+                </div>
+
+                <h3>
+                    Architecture
+                </h3>
+
+                <p>
+                    Design frontend, backend, database,
+                    API and system architecture.
+                </p>
+
+            </div>
+
+
+            <div
+                class="workflow-card"
+                onclick="runWorkflow('Database')">
+
+                <div class="workflow-icon">
+                    🗄️
+                </div>
+
+                <h3>
+                    Database
+                </h3>
+
+                <p>
+                    Create database tables, relationships
+                    and schema structure.
+                </p>
+
+            </div>
+
+
+            <div
+                class="workflow-card"
+                onclick="runWorkflow('API Generator')">
+
+                <div class="workflow-icon">
+                    🔌
+                </div>
+
+                <h3>
+                    API Generator
+                </h3>
+
+                <p>
+                    Generate REST API endpoints and
+                    backend service structure.
+                </p>
+
+            </div>
+
+
+            <div
+                class="workflow-card"
+                onclick="runWorkflow('AI Code Generator')">
+
+                <div class="workflow-icon">
+                    &lt;/&gt;
+                </div>
+
+                <h3>
+                    AI Code Generator
+                </h3>
+
+                <p>
+                    Generate frontend and backend code
+                    based on your requirements.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   GLOBAL PROJECT DATA
+========================================================= */
+
+let projects = 24;
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showMessage(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 2200);
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+function changePage(element, page) {
+
+    document
+        .querySelectorAll(".nav-item")
+        .forEach(item => {
+
+            item.classList.remove("active");
+
+        });
+
+    element.classList.add("active");
+
+    showMessage(page + " selected");
+}
+
+
+/* =========================================================
+   AI PANEL
+========================================================= */
+
+function toggleAI() {
+
+    const panel =
+        document.querySelector(".ai-panel");
+
+    if (
+        panel.style.display === "none"
+    ) {
+
+        panel.style.display = "flex";
+
+    } else {
+
+        panel.style.display = "none";
+
+    }
+}
+
+
+/* =========================================================
+   NEW PROJECT MODAL
+========================================================= */
+
+function openProjectModal() {
+
+    document
+        .getElementById("projectModal")
+        .classList.add("show");
+
+    document
+        .getElementById("newProjectName")
+        .focus();
+}
+
+
+function closeProjectModal() {
+
+    document
+        .getElementById("projectModal")
+        .classList.remove("show");
+}
+
+
+/* =========================================================
+   CREATE PROJECT
+========================================================= */
+
+function createProject() {
+
+    const name =
+        document
+        .getElementById("newProjectName")
+        .value
+        .trim();
+
+    const tech =
+        document
+        .getElementById("newProjectTech")
+        .value;
+
+    const description =
+        document
+        .getElementById("newProjectDescription")
+        .value
+        .trim();
+
+    if (!name) {
+
+        showMessage(
+            "Please enter a project name"
+        );
+
+        return;
+    }
+
+    projects++;
+
+    document
+        .getElementById("projectCount")
+        .textContent = projects;
+
+    closeProjectModal();
+
+    showMessage(
+        "Project '" +
+        name +
+        "' created successfully!"
+    );
+
+    /* Open workflow after creation */
+
+    setTimeout(() => {
+
+        openWorkflow();
+
+    }, 600);
+}
+
+
+/* =========================================================
+   PROJECT DETAILS
+========================================================= */
+
+function showProject(
+    name,
+    technology,
+    description
+) {
+
+    const chat =
+        document.getElementById("chat");
+
+    const user =
+        document.createElement("div");
+
+    user.className =
+        "user-message";
+
+    user.textContent =
+        "Show project details: " + name;
+
+    chat.appendChild(user);
+
+
+    const response =
+        document.createElement("div");
+
+    response.className =
+        "ai-message";
+
+    response.innerHTML = `
+
+        <p>
+            <strong>${name}</strong>
+        </p>
+
+        <div class="plan-item">
+            <span>Technology</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>${technology}</span>
+            <span></span>
+        </div>
+
+        <div class="plan-title"
+             style="margin-top:10px">
+            Description
+        </div>
+
+        <p>
+            ${description}
+        </p>
+
+    `;
+
+    chat.appendChild(response);
+
+    chat.scrollTop =
+        chat.scrollHeight;
+
+    showMessage(
+        name + " opened"
+    );
+}
+
+
+/* =========================================================
+   WORKFLOW
+========================================================= */
+
+function openWorkflow() {
+
+    document
+        .getElementById("workflowModal")
+        .classList.add("show");
+}
+
+
+function closeWorkflow() {
+
+    document
+        .getElementById("workflowModal")
+        .classList.remove("show");
+}
+
+
+function openWorkflowStep(step) {
+
+    openWorkflow();
+
+    setTimeout(() => {
+
+        runWorkflow(step);
+
+    }, 200);
+}
+
+
+/* =========================================================
+   WORKFLOW FUNCTIONS
+========================================================= */
+
+function runWorkflow(step) {
+
+    const responses = {
+
+        "Idea Analyzer":
+        `
+        <p>
+            <strong>Idea Analyzer</strong>
+        </p>
+
+        <p>
+            Your project idea will be analyzed to identify
+            the main problem, target users, objectives,
+            important features and expected outcomes.
+        </p>
+
+        <div class="plan-item">
+            <span>Problem identification</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>Target users</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>Feature analysis</span>
+            <span class="check">✓</span>
+        </div>
+        `,
+
+        "Requirements":
+        `
+        <p>
+            <strong>Requirements Generator</strong>
+        </p>
+
+        <p>
+            BuildMind AI can generate functional and
+            non-functional requirements from your project idea.
+        </p>
+
+        <div class="plan-item">
+            <span>Functional requirements</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>Non-functional requirements</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>User requirements</span>
+            <span class="check">✓</span>
+        </div>
+        `,
+
+        "Architecture":
+        `
+        <p>
+            <strong>Architecture Designer</strong>
+        </p>
+
+        <p>
+            The system can plan frontend, backend,
+            database, API and deployment architecture.
+        </p>
+
+        <div class="plan-item">
+            <span>Frontend architecture</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>Backend architecture</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>System architecture</span>
+            <span class="check">✓</span>
+        </div>
+        `,
+
+        "Database":
+        `
+        <p>
+            <strong>Database Generator</strong>
+        </p>
+
+        <p>
+            BuildMind AI can create tables, relationships,
+            primary keys and database schemas.
+        </p>
+
+        <div class="plan-item">
+            <span>Tables</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>Relationships</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>SQL schema</span>
+            <span class="check">✓</span>
+        </div>
+        `,
+
+        "API Generator":
+        `
+        <p>
+            <strong>API Generator</strong>
+        </p>
+
+        <p>
+            REST API endpoints can be planned for
+            authentication, users, projects and other
+            application features.
+        </p>
+
+        <div class="plan-item">
+            <span>GET endpoints</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>POST endpoints</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>Authentication API</span>
+            <span class="check">✓</span>
+        </div>
+        `,
+
+        "AI Code Generator":
+        `
+        <p>
+            <strong>AI Code Generator</strong>
+        </p>
+
+        <p>
+            Generate frontend and backend code based on
+            the requirements and architecture.
+        </p>
+
+        <div class="plan-item">
+            <span>React components</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>Backend services</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>API integration</span>
+            <span class="check">✓</span>
+        </div>
+        `,
+
+        "Code Review":
+        `
+        <p>
+            <strong>Code Review</strong>
+        </p>
+
+        <p>
+            Analyze source code for bugs, quality issues,
+            security problems and improvement opportunities.
+        </p>
+        `,
+
+        "Tests":
+        `
+        <p>
+            <strong>Test Generator</strong>
+        </p>
+
+        <p>
+            Generate unit tests, integration tests and
+            API test cases for your project.
+        </p>
+        `,
+
+        "Documentation":
+        `
+        <p>
+            <strong>Documentation Generator</strong>
+        </p>
+
+        <p>
+            Generate README files, API documentation,
+            project documentation and technical notes.
+        </p>
+        `
+    };
+
+
+    const chat =
+        document.getElementById("chat");
+
+
+    const user =
+        document.createElement("div");
+
+    user.className =
+        "user-message";
+
+    user.textContent =
+        "Run " + step;
+
+    chat.appendChild(user);
+
+
+    const response =
+        document.createElement("div");
+
+    response.className =
+        "ai-message";
+
+    response.innerHTML =
+        responses[step] ||
+        `
+        <p>
+            ${step} module opened successfully.
+        </p>
+        `;
+
+    chat.appendChild(response);
+
+    chat.scrollTop =
+        chat.scrollHeight;
+
+    closeWorkflow();
+
+    showMessage(
+        step + " started"
+    );
+}
+
+
+/* =========================================================
+   AI QUICK ACTIONS
+========================================================= */
+
+function aiAction(action) {
+
+    const messages = {
+
+        "Explain Code":
+        "Sure! Send me the code and I will explain it step by step, including functions, variables and logic.",
+
+        "Find Bugs":
+        "Sure! Send me your code and I will look for syntax errors, logical bugs, security issues and possible improvements.",
+
+        "Optimize Code":
+        "I can optimize your code by improving performance, readability, maintainability and reducing unnecessary operations.",
+
+        "Generate Tests":
+        "I can generate unit tests, integration tests and API test cases based on your application.",
+
+        "Add Documentation":
+        "I can create README documentation, API documentation, comments and technical project documentation.",
+
+        "Refactor Code":
+        "I can refactor your code into cleaner, reusable and maintainable components."
+    };
+
+
+    addAIChat(
+        action,
+        messages[action]
+    );
+}
+
+
+/* =========================================================
+   CHAT FUNCTION
+========================================================= */
+
+function sendMessage() {
+
+    const input =
+        document.getElementById("chatInput");
+
+    const message =
+        input.value.trim();
+
+    if (!message) {
+        return;
+    }
+
+    addUserMessage(message);
+
+    input.value = "";
+
+    setTimeout(() => {
+
+        const response =
+            generateAIResponse(message);
+
+        addAIResponse(response);
+
+    }, 400);
+}
+
+
+/* USER MESSAGE */
+
+function addUserMessage(message) {
+
+    const chat =
+        document.getElementById("chat");
+
+    const user =
+        document.createElement("div");
+
+    user.className =
+        "user-message";
+
+    user.textContent =
+        message;
+
+    chat.appendChild(user);
+
+    chat.scrollTop =
+        chat.scrollHeight;
+}
+
+
+/* AI MESSAGE */
+
+function addAIResponse(message) {
+
+    const chat =
+        document.getElementById("chat");
+
+    const response =
+        document.createElement("div");
+
+    response.className =
+        "ai-message";
+
+    response.innerHTML =
+        message;
+
+    chat.appendChild(response);
+
+    chat.scrollTop =
+        chat.scrollHeight;
+}
+
+
+function addAIChat(title, message) {
+
+    addUserMessage(title);
+
+    setTimeout(() => {
+
+        addAIResponse(`
+            <p>
+                ${message}
+            </p>
+
+            <div class="plan-item">
+                <span>
+                    AI analysis ready
+                </span>
+
+                <span class="check">
+                    ✓
+                </span>
+            </div>
+        `);
+
+    }, 300);
+}
+
+
+/* =========================================================
+   FRONTEND AI RESPONSE ENGINE
+========================================================= */
+
+function generateAIResponse(question) {
+
+    const q =
+        question.toLowerCase();
+
+
+    /* GREETING */
+
+    if (
+        q.includes("hello") ||
+        q.includes("hi") ||
+        q.includes("hey")
+    ) {
+
+        return `
+            <p>
+                Hello Parvati! 👋
+                I'm BuildMind AI.
+                How can I help you build your software today?
+            </p>
+        `;
+    }
+
+
+    /* PROJECT */
+
+    if (
+        q.includes("project") &&
+        (
+            q.includes("create") ||
+            q.includes("build")
+        )
+    ) {
+
+        return `
+            <p>
+                Great! Let's create your software project.
+                Start with the <strong>New Software Project</strong>
+                button and enter your project idea.
+            </p>
+
+            <div class="plan-item">
+                <span>Idea Analysis</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>Requirements</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>Architecture</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>Database</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>API</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>Code Generation</span>
+                <span class="check">✓</span>
+            </div>
+        `;
+    }
+
+
+    /* REACT */
+
+    if (q.includes("react")) {
+
+        return `
+            <p>
+                React is a JavaScript library used to build
+                interactive user interfaces.
+            </p>
+
+            <div class="plan-item">
+                <span>Components</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>State Management</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>API Integration</span>
+                <span class="check">✓</span>
+            </div>
+        `;
+    }
+
+
+    /* DATABASE */
+
+    if (
+        q.includes("database") ||
+        q.includes("mysql") ||
+        q.includes("mongodb")
+    ) {
+
+        return `
+            <p>
+                For a software project, the database stores
+                application data and manages relationships
+                between entities.
+            </p>
+
+            <div class="plan-item">
+                <span>Design tables</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>Primary keys</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>Relationships</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>Queries</span>
+                <span class="check">✓</span>
+            </div>
+        `;
+    }
+
+
+    /* API */
+
+    if (
+        q.includes("api") ||
+        q.includes("rest")
+    ) {
+
+        return `
+            <p>
+                A REST API allows your frontend to communicate
+                with the backend.
+            </p>
+
+            <div class="plan-item">
+                <span>GET</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>POST</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>PUT</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>DELETE</span>
+                <span class="check">✓</span>
+            </div>
+        `;
+    }
+
+
+    /* AUTHENTICATION */
+
+    if (
+        q.includes("login") ||
+        q.includes("authentication") ||
+        q.includes("jwt") ||
+        q.includes("signup")
+    ) {
+
+        return `
+            <p>
+                A secure authentication system normally includes
+                user registration, password hashing, login,
+                token generation and protected routes.
+            </p>
+
+            <div class="plan-item">
+                <span>User Registration</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>Password Hashing</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>JWT Token</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>Protected Routes</span>
+                <span class="check">✓</span>
+            </div>
+        `;
+    }
+
+
+    /* HTML CSS */
+
+    if (
+        q.includes("html") ||
+        q.includes("css") ||
+        q.includes("frontend")
+    ) {
+
+        return `
+            <p>
+                The frontend can be created using HTML,
+                CSS and JavaScript, or a framework such as React.
+                Your current BuildMind dashboard uses pure HTML,
+                CSS and JavaScript.
+            </p>
+        `;
+    }
+
+
+    /* BUG */
+
+    if (
+        q.includes("bug") ||
+        q.includes("error")
+    ) {
+
+        return `
+            <p>
+                I can help you debug the application.
+                Paste your error message or source code here.
+            </p>
+
+            <div class="plan-item">
+                <span>Read error</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>Find cause</span>
+                <span class="check">✓</span>
+            </div>
+
+            <div class="plan-item">
+                <span>Suggest solution</span>
+                <span class="check">✓</span>
+            </div>
+        `;
+    }
+
+
+    /* SECURITY */
+
+    if (
+        q.includes("security") ||
+        q.includes("secure")
+    ) {
+
+        return `
+            <p>
+                Important application security areas include
+                authentication, authorization, input validation,
+                password hashing, secure API handling and
+                protection against common web vulnerabilities.
+            </p>
+        `;
+    }
+
+
+    /* THANK YOU */
+
+    if (
+        q.includes("thank")
+    ) {
+
+        return `
+            <p>
+                You're welcome, Parvati! 😊
+                I'm ready to continue building your project.
+            </p>
+        `;
+    }
+
+
+    /* DEFAULT RESPONSE */
+
+    return `
+        <p>
+            I understand your question:
+            <strong>${escapeHTML(question)}</strong>
+        </p>
+
+        <p>
+            I can help you with software requirements,
+            architecture, database design, API development,
+            frontend, backend, code generation, testing,
+            debugging and documentation.
+        </p>
+
+        <div class="plan-item">
+            <span>Analyze request</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>Plan solution</span>
+            <span class="check">✓</span>
+        </div>
+
+        <div class="plan-item">
+            <span>Generate guidance</span>
+            <span class="check">✓</span>
+        </div>
+    `;
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        text;
+
+    return div.innerHTML;
+}
+
+
+/* =========================================================
+   ENTER KEY
+========================================================= */
+
+document
+    .getElementById("chatInput")
+    .addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                sendMessage();
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+document
+    .getElementById("searchInput")
+    .addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Enter") {
+
+                const value =
+                    this.value.trim();
+
+                if (value) {
+
+                    showMessage(
+                        "Searching: " + value
+                    );
+
+                    addUserMessage(
+                        "Search for " + value
+                    );
+
+                    setTimeout(() => {
+
+                        addAIResponse(`
+                            <p>
+                                I found information related to
+                                <strong>${escapeHTML(value)}</strong>.
+                            </p>
+
+                            <div class="plan-item">
+                                <span>Projects</span>
+                                <span class="check">✓</span>
+                            </div>
+
+                            <div class="plan-item">
+                                <span>AI tools</span>
+                                <span class="check">✓</span>
+                            </div>
+                        `);
+
+                    }, 300);
+                }
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   CTRL + K SEARCH
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            (event.ctrlKey ||
+             event.metaKey) &&
+            event.key.toLowerCase() === "k"
+        ) {
+
+            event.preventDefault();
+
+            document
+                .getElementById("searchInput")
+                .focus();
+        }
+
+    }
+);
+
+
+/* =========================================================
+   CLOSE MODALS BY CLICKING OUTSIDE
+========================================================= */
+
+document
+    .getElementById("projectModal")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target === this
+            ) {
+
+                closeProjectModal();
+
+            }
+
+        }
+    );
+
+
+document
+    .getElementById("workflowModal")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target === this
+            ) {
+
+                closeWorkflow();
+
+            }
+
+        }
+    );
+
+</script>
+
+</body>
+</html>
